@@ -1,0 +1,4 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "wsl -d Ubuntu-24.04 -- bash"
+}
