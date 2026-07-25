@@ -1,0 +1,14 @@
+apiVersion: v1
+entries:
+  localupload:
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-07-25T14:39:44.964894048+01:00"
+    description: Local Upload - Self-hosted file storage platform
+    digest: 0d771e3207872cf6d1c775044bcdfaff2ae71c5556433b00659a7ca6715e770b
+    name: localupload
+    type: application
+    urls:
+    - https://mouhamed-dridi.github.io/Local_Uploade_Project/charts/localupload-1.0.0.tgz
+    version: 1.0.0
+generated: "2026-07-25T14:39:44.963409419+01:00"
