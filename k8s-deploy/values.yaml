@@ -1,0 +1,32 @@
+namespace: localupload
+
+mongo:
+  image: moahmed101/local_uploade_back:mongodb
+  port: 27017
+  storageSize: 5Gi
+  storagePath: /mnt/data/mongo
+
+minio:
+  image: moahmed101/local_uploade_back:minio
+  port: 9000
+  consolePort: 9001
+  rootUser: minioadmin
+  rootPassword: minioadmin
+  storageSize: 10Gi
+  storagePath: /mnt/data/minio
+
+backend:
+  image: moahmed101/local_uploade_back:backv3
+  port: 5000
+  jwtSecret: lu_9f3a7b2e4d1c8f6a5e3b9d2c7f4a1e8b5d3c9f6a2e4b8d1c7f3a5e9b2d6c8f4
+  minioAccessKey: minioadmin
+  minioSecretKey: minioadmin
+
+frontend:
+  image: moahmed101/local_uploade_front:v3
+  port: 80
+
+ingress:
+  enabled: true
+  host: localupload.local
+  className: traefik

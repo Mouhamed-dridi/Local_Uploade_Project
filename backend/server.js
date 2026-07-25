@@ -9,6 +9,8 @@ const fileRoutes = require('./routes/files');
 
 const app = express();
 
+app.set('trust proxy', true);
+
 app.use(cors({
   origin: process.env.CORS_ORIGIN || '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE'],

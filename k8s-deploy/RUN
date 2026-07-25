@@ -1,0 +1,32 @@
+# Local Upload - k0s Access URLs
+
+## From Windows Browser
+
+- **Frontend:** http://172.22.53.160:31080
+- **Backend API:** http://172.22.53.160:31050
+
+## Default Credentials
+
+| Service | Username | Password |
+|---------|----------|----------|
+| Admin | admin | admin123 |
+| MinIO Console | minioadmin | minioadmin |
+
+## Test Commands (from WSL)
+
+```bash
+# Health check
+curl http://172.22.53.160:31080/
+
+# Login
+curl -s -X POST http://172.22.53.160:31050/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}'
+```
+
+## After Helm Upgrade
+
+```bash
+helm upgrade localupload . -n localupload
+kubectl get pods -n localupload
+```

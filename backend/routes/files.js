@@ -75,7 +75,7 @@ router.get('/', auth, async (req, res) => {
       mimeType: file.mimeType,
       size: file.size,
       createdAt: file.createdAt,
-      url: `${req.protocol}://${req.get('host')}/api/files/stream/${file._id}?token=${req.token}`,
+      url: `/api/files/stream/${file._id}?token=${req.token}`,
     }));
 
     res.json({ files: filesWithUrls });
@@ -91,10 +91,21 @@ router.get('/stream/:id', auth, async (req, res) => {
       return res.status(404).json({ error: 'File not found' });
     }
 
-    const stream = await minioClient.getObject(BUCKET_NAME, file.storageKey);
+    const stat = await minioClient.statObject(BUCKET_NAME, file.storageKey);
     res.set('Content-Type', file.mimeType);
+    res.set('Content-Length', stat.size);
+    res.set('Content-Disposition', 'inline');
+
+    const stream = await minioClient.getObject(BUCKET_NAME, file.storageKey);
+    stream.on('error', (err) => {
+      console.error('Stream error:', err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Failed to stream file' });
+      }
+    });
     stream.pipe(res);
   } catch (err) {
+    console.error('Stream error:', err);
     res.status(500).json({ error: 'Failed to stream file' });
   }
 });
